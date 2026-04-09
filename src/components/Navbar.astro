@@ -1,0 +1,43 @@
+---
+import NavLink from "./NavLink.astro"
+
+interface Route {
+  path: string,
+  name: string,
+  iconName: string
+}
+
+const routes: Route[] = [
+  {
+    path: "/",
+    name: "Home",
+    iconName: "mdi:home"
+  },
+  {
+    path: "/projects",
+    name: "Projects",
+    iconName: "mdi:construction"
+  },
+  {
+    path: "/certificates",
+    name: "Certificates",
+    iconName: "mdi:certificate"
+  },
+  {
+    path: "/about",
+    name: "About",
+    iconName: "mdi:person-circle"
+  },
+  {
+    path: "/contact",
+    name: "Contact",
+    iconName: "mdi:phone"
+  }
+]
+
+---
+<nav class="fixed bottom-0 right-0 left-0 bg-blue-900 h-1/12 md:top-0">
+  <ul class="flex justify-evenly h-full items-center text-slate-100 text-3xl"> 
+    {routes.map((route) => (<NavLink name={route.name} route={route.path} iconName={route.iconName}/>))}
+  </ul>
+</nav>

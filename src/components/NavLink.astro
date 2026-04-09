@@ -1,0 +1,21 @@
+---
+import { Icon } from 'astro-icon/components'
+
+interface Props {
+  route: string,
+  name: string,
+  iconName: string
+}
+
+const {route, name, iconName } = Astro.props
+const { pathname } = Astro.url
+const isActive = route === pathname || route === pathname.replace(/\/$/, "");
+---
+
+<li class:list={["transition-colors w-full h-full", { "bg-blue-950": isActive}]}>
+  <a href={route} class="flex justify-center items-center h-full m-0 p-0
+  ">
+    <Icon name={iconName}/>
+    <em class="hidden md:block">{name}</em>
+  </a>
+</li>
