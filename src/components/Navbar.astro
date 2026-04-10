@@ -7,9 +7,6 @@ interface Route {
   iconName: string
 }
 
-const { href } = Astro.url
-
-
 const routes: Route[] = [
   {
     path: "/",
@@ -39,8 +36,8 @@ const routes: Route[] = [
 ]
 
 ---
-<nav class="fixed bottom-0 right-0 left-0 bg-blue-900 h-1/12 md:top-0">
-  <ul class="flex justify-evenly h-full items-center text-slate-100 text-3xl"> 
+<nav class="fixed bottom-0 right-0 left-0 bg-blue-900 h-1/12 md:relative block md:w-4/5">
+  <ul class="flex justify-evenly h-full items-center text-slate-100 text-3xl md:text-xl"> 
     {routes.map((route) => (<NavLink name={route.name} route={route.path} iconName={route.iconName}/>))}
   </ul>
 </nav>
