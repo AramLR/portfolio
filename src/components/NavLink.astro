@@ -10,9 +10,14 @@ interface Props {
 const {route, name, iconName } = Astro.props
 const { pathname } = Astro.url
 const isActive = route === pathname || route === pathname.replace(/\/$/, "");
+const homeName = "Home"
+const isHomeLink = name === homeName
+
+console.table(Astro.props)
+console.log(name + "===" + homeName + "=" + isHomeLink)
 ---
 
-<li class:list={["transition-colors w-full h-full", { "bg-blue-950": isActive}]}>
+<li class:list={["transition-colors w-full h-full", { "bg-blue-950": isActive, "md:hidden": isHomeLink}]}>
   <a href={route} class="flex justify-center items-center h-full m-0 p-0
   ">
     <Icon name={iconName}/>

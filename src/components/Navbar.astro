@@ -7,6 +7,9 @@ interface Route {
   iconName: string
 }
 
+const { href } = Astro.url
+
+
 const routes: Route[] = [
   {
     path: "/",
